@@ -149,23 +149,53 @@ Estabilização em um Número Finito de Etapas
 
 Para concluir que o algoritmo converge e para em um número finito de passos:
 
-1. **Limitante Inferior (Cota Mínima):**
+1. Limitante Inferior (Cota Mínima):
      - Todos os custos de enlace $c(u, v)$ na rede são estritamente positivos ($c(u, v) > 0$).
 
     - Qualquer caminho simples entre dois nós distintos $x$ e $y$ em um grafo finito com $N$ nós possui no máximo $N - 1$ enlaces e um custo estritamente positivo. Assim, cada entrada $D_x^{(t)}(y)$ é limitada inferiormente pelo custo real do caminho mínimo $d^*(x, y) > 0$ (e certamente por $0$).
 
-2. **Discretude / Conjunto Finito de Caminhos Possíveis:**
+2. Conjunto Finito de Caminhos Possíveis:
 
     - Como a rede possui um número finito $N$ de nós, existe apenas um **número finito de caminhos sem laços** possíveis entre $x$ e $y$ (e, consequentemente, um conjunto finito de valores de custo possíveis que $D_x^{(t)}(y)$ pode assumir).
 
     - Além disso, na versão síncrona, a cada iteração $t$ em que ocorre alguma mudança na rede, o algoritmo incorpora caminhos com pelo menos $t$ saltos. Como nenhum caminho de custo mínimo em um grafo com custos positivos possui laços, ele tem no máximo $N - 1$ enlaces.
 
-3. **Conclusão:**
+3. Conclusão:
 
-    - Uma sequência monotonicamente não crescente ($D_x^{(0)}(y) \ge D_x^{(1)}(y) \ge D_x^{(2)}(y) \ge \dots$) que assume valores dentro de um conjunto finito de custos e é limitada inferiormente por $d^*(x, y) > 0$ **não pode decrescer indefinidamente**.
+    - Uma sequência não crescente ($D_x^{(0)}(y) \ge D_x^{(1)}(y) \ge D_x^{(2)}(y) \ge \dots$) que assume valores dentro de um conjunto finito de custos e é limitada inferiormente por $d^*(x, y) > 0$ **não pode decrescer indefinidamente**.
 
     - Portanto, após um número finito de etapas (no máximo $N - 1$ iterações após o início), nenhum vetor de distâncias sofre mais alterações, o envio de mensagens cessa e o algoritmo atinge um estado estacionário estável.
 
 #### P11
+
+a)
+
+| Quem anuncia → quem recebe | Valor anunciado | Motivo                     |
+| -------------------------- | --------------- | -------------------------- |
+| w → y                      | ∞               | w chega a x via y (veneno) |
+| w → z                      | 5               | valor real                 |
+| y → w                      | 4               | y chega a x direto         |
+| y → z                      | 4               | y chega a x direto         |
+| z → w                      | ∞               | z chega a x via w (veneno) |
+| z → y                      | 6               | valor real                 |
+
+b) Sim, ocorre o problema pois  reversão envenenada só previne laços de roteamento envolvendo 2 nós diretamente adjacentes. O custo total do ciclo $(y \to z \to w \to y)$ é $c(y,z) + c(z,w) + c(w,y) = 3 + 1 + 1 = \mathbf{5}$, A cada **3 iterações**, os custos aumentam de 5 em 5. São necessárias $30$ iterações (após o evento inicial em $t = 0$, ou $31$ etapas contando $t = 0$) para que o algoritmo alcance novamente o estado estável.
+
+c) Remover o enlace $(y,z)$, ou seja, definir $c(y,z) = \infty$. Se $c(y,z) = \infty$, o triângulo $(y, w, z)$ é quebrado e a topologia passa a ter apenas o laço de 2 nós entre $w$ e $z$. Como a reversão envenenada elimina completamente qualquer laço de 2 nós, quando $c(x,y)$ mudar para $60$, $w$ já estará envenenando $y$ ($D_w(x) = \infty$), forçando $y$ a atualizar imediatamente para $D_y(x) = 60$ sem criar ciclo.
+
 #### Exercício 1
+
+Ao usar bolas de bilhar conectadas por barbantes esticados e puxar o nó de origem para cima, a gravidade faz com que os nós fiquem tensos exatamente na ordem crescente de suas distâncias mínimas até a origem. Sendo uma analogia visual da natureza do algoritmo de Dijkstra: o próximo nó a ter seu caminho mínimo definitivamente é sempre aquele com o menor custo acumulado na fronteira atual.
+
+| roda | N'          | D(A),p(A) | D(B),p(B) | D(C),p(C) | D(D),p(D) | D(E),p(E) |
+| ---- | ----------- | --------- | --------- | --------- | --------- | --------- |
+| 0    | {A}         | -         | 2,A       | 5,A       | $\infty$  | $\infty$  |
+| 1    | {A,B}       | -         | -         | 3,B       | 6,B       | 11,C      |
+| 2    | {A,B,C}     | -         | -         | -         | 5,C       | 7,D       |
+| 3    | {A,B,C,D}   | -         | -         | -         | -         | 6,D       |
+| 4    | {A,B,C,D,E} | -         | -         | -         | -         | -         |
+A $\rightarrow$ B $\rightarrow$ C $\rightarrow$ D $\rightarrow$ E
+
 #### Exercício 2
+Ambos os algoritmos baseiam-se na Equação de Bellman e na noção de cost-to-go (custo-para-ir), na qual o custo mínimo total a partir de um estado atual é igual ao custo imediato de dar um passo até um estado vizinho somado ao menor custo estimado restante desse vizinho até o objetivo final
+No Q-Learning, o agente não conhece previamente os custos de transição nem o modelo do ambiente; ele aprende iterativamente a função de valor ação-estado $Q(s, a)$ (análoga ao custo via um vizinho específico) por tentativa e erro, atualizando suas estimativas com base nas recompensas observadas e no valor ótimo estimado do próximo estado.
