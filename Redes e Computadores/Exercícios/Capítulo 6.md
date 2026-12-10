@@ -153,13 +153,29 @@ c) Para $N$ nós (A com $2p$ e $N-1$ nós com $p$):
 - Vazão média de qualquer outro nó: $S_i = p(1 - 2p)(1 - p)^{N-2}$
 #### B4 (P11)
 
-a) Os três primeiros slots precisam não ter sucesso de \(A\), e \(A\) precisa ter sucesso no quarto:
+a) Os três primeiros slots precisam não ter sucesso de $A$, e $A$ precisa ter sucesso no quarto:
 A probabilidade de A ter sucesso em um slot é $q_A = p(1 - p)^3$. O primeiro sucesso no slot 4 ocorre com probabilidade $(1 - q_A)^3 q_A = \big[1 - p(1 - p)^3\big]^3 p(1 - p)^3$
 
 b) Algum nó ter sucesso no slot 5: $q = 4p(1 - p)^3$.
 c) Primeiro sucesso (de qualquer nó) no slot 4: $(1 - q)^3 q = \big[1 - 4p(1 - p)^3\big]^3 \cdot 4p(1 - p)^3$
 d) Eficiência do sistema: $\eta = 4p(1 - p)^3$.
 #### B5 (P12)
+**Slotted ALOHA:** $\eta_{\text{slotted}}(p) = Np(1 - p)^{N-1}$, com pico em $p^* = \frac{1}{N}$:
 
+| $N$ | $p_{\text{slotted}}^*$ | $\eta_{\text{ slotted , max}}$ | $p_{\text{ puro}}^*$ | $\eta_{\text{ puro, max}}$ |
+| --: | ---------------------: | -----------------------------: | -------------------: | -------------------------: |
+|  10 |                 0,1000 |                         0,3874 |               0,0526 |                     0,1881 |
+|  30 |                 0,0333 |                         0,3744 |               0,0169 |                     0,1856 |
+|  50 |                 0,0200 |                         0,3715 |               0,0101 |                     0,1850 |
+![[Pasted image 20261210131033.png]]
 #### B6 (P15)
+a) **Não**, pois E e F estão na mesma sub-rede (sub-rede 3). No quadro Ethernet: IP origem = $\text{IP}(E)$, IP destino = $\text{IP}(F)$, MAC origem = $\text{MAC}(E)$, MAC destino = $\text{MAC}(F)$.
+
+b) **Não**, pois B está em outra sub-rede (sub-rede 1); E envia o quadro para o seu roteador padrão R1 (fazendo ARP para R1, se necessário). No quadro Ethernet entregue a R1: IP origem = $\text{IP}(E)$, IP destino = $\text{IP}(B)$, MAC origem = $\text{MAC}(E)$, MAC destino = $\text{MAC}(R1)$.
+
+c)
+- **Switch S1 ao receber a requisição ARP de A:** registra a associação $(\text{MAC}(A), \text{porta de } A)$ em sua tabela de encaminhamento e faz _flooding_ (retransmite o broadcast para todas as outras portas, alcançando B e R1).
+- **Roteador R1:** recebe a requisição ARP, mas **não** a encaminha para a sub-rede 3 (roteadores não propagam broadcasts de camada 2).
+- **Resposta de B:** B **não** precisa enviar uma consulta ARP para descobrir o MAC de A, pois o endereço MAC de A já veio no próprio pacote de requisição ARP.	
+- **Switch S1 ao receber a resposta ARP de B:** como já aprendeu a porta de A no passo anterior, S1 encaminha a resposta diretamente apenas para a porta de A (sem _flooding_).
 #### B7 ()20)
