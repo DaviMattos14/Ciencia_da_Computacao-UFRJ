@@ -137,9 +137,29 @@ Com tempo de transmissão $T$ e atraso de propagação $d$, redefine-se $\beta =
 a) Como visto em **A2**, derivando $Np(1-p)^{N-1}$ e igualando a zero, obtém-se $p^* = \frac{1}{N}$.
 b) Como visto em **A3**, para $p = 1/N$ e $N \to \infty$, $\left(1 - \frac{1}{N}\right)^{N-1} \to e^{-1} \approx 0,368$.
 #### B2 (P9)
+Derivando $S(p) = Np(1 - p)^{2(N-1)}$ em relação a $p$:
 
+$$S'(p) = N(1 - p)^{2N-3}\big[(1 - p) - 2(N - 1)p\big] = 0 \\
+1 - (2N - 1)p = 0 \\ p^* = \frac{1}{2N - 1}$$
+
+Quando $N \to \infty$, temos $Np^* = \frac{N}{2N-1} \to \frac{1}{2}$ e $(1 - p^*)^{2(N-1)} \to e^{-1}$. Logo, a eficiência máxima é $$\frac{1}{2e} \approx 0,184 \hspace{1cm}(\approx 18,4\%)$$
 #### B3 (P10)
+a) Vazão média de A: $S_A = p_A(1 - p_B)$. Eficiência total: $\eta = p_A(1 - p_B) + p_B(1 - p_A)$
+
+b) Se $p_A = 2p_B$, então $S_A = 2p_B(1 - p_B)$ e $S_B = p_B(1 - 2p_B)$. A razão é $\frac{S_A}{S_B} = \frac{2(1 - p_B)}{1 - 2p_B} > 2$ (para $p_B > 0$), logo **não** é o dobro. Para que $S_A = 2S_B$, é preciso:
+$$p_A(1 - p_B) = 2p_B(1 - p_A) \implies p_A(1 - p_B + 2p_B) = 2p_B \implies p_A = \frac{2p_B}{1 + p_B}$$
+c) Para $N$ nós (A com $2p$ e $N-1$ nós com $p$):
+- Vazão média de A: $S_A = 2p(1 - p)^{N-1}$
+- Vazão média de qualquer outro nó: $S_i = p(1 - 2p)(1 - p)^{N-2}$
 #### B4 (P11)
+
+a) Os três primeiros slots precisam não ter sucesso de \(A\), e \(A\) precisa ter sucesso no quarto:
+A probabilidade de A ter sucesso em um slot é $q_A = p(1 - p)^3$. O primeiro sucesso no slot 4 ocorre com probabilidade $(1 - q_A)^3 q_A = \big[1 - p(1 - p)^3\big]^3 p(1 - p)^3$
+
+b) Algum nó ter sucesso no slot 5: $q = 4p(1 - p)^3$.
+c) Primeiro sucesso (de qualquer nó) no slot 4: $(1 - q)^3 q = \big[1 - 4p(1 - p)^3\big]^3 \cdot 4p(1 - p)^3$
+d) Eficiência do sistema: $\eta = 4p(1 - p)^3$.
 #### B5 (P12)
+
 #### B6 (P15)
 #### B7 ()20)
