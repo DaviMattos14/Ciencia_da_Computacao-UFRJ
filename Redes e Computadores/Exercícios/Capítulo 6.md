@@ -134,7 +134,10 @@ Com tempo de transmissão $T$ e atraso de propagação $d$, redefine-se $\beta =
 
 ## Parte B
 #### B1 (P8)
+a) Como visto em **A2**, derivando $Np(1-p)^{N-1}$ e igualando a zero, obtém-se $p^* = \frac{1}{N}$.
+b) Como visto em **A3**, para $p = 1/N$ e $N \to \infty$, $\left(1 - \frac{1}{N}\right)^{N-1} \to e^{-1} \approx 0,368$.
 #### B2 (P9)
+
 #### B3 (P10)
 #### B4 (P11)
 #### B5 (P12)
