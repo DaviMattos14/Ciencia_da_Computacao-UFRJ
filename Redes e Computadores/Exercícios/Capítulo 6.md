@@ -8,11 +8,10 @@ P (M = m) \binom{N}{m}p^m(1-p)^{N-m}
 $$
 a) M = 0 (Nenhum transmite)
 $$ P(M=0)=(1-p)^N.$$ b) M = 1 (Exatamente um transmite)  
-    Escolhemos qual dos N transmite; os demais ficam em silêncio:
-    
-    $$ P(M=1)=Np(1-p)^{N-1}. $$
+Escolhemos qual dos N transmite; os demais ficam em silêncio:
+$$ P(M=1)=Np(1-p)^{N-1}. $$
 c) M>= 2 (Dois ou mais transmitem)  
-    É o complemento dos casos em que zero ou um transmite: $$ P(M\ge 2)=1-(1-p)^N-Np(1-p)^{N-1}. $$
+É o complemento dos casos em que zero ou um transmite: $$ P(M\ge 2)=1-(1-p)^N-Np(1-p)^{N-1}. $$
 d) $M=0$ corresponde a um slot ocioso
 $M=1$, a uma transmissão bem-sucedida
 $M\ge2$, a uma colisão.
@@ -34,8 +33,8 @@ Mesmo escolhendo a probabilidade ótima $p = 1/N$, a eficiência máxima do slot
 #### A4
 
 a) Fazendo $N \to \infty$, $p \to 0$ com $Np = \lambda$:
-    
-    $$P(M = k) = \binom{N}{k}\left(\frac{\lambda}{N}\right)^k \left(1 - \frac{\lambda}{N}\right)^{N-k} = \\\frac{N(N-1)\cdots(N-k+1)}{N^k} \frac{\lambda^k}{k!} \left(1 - \frac{\lambda}{N}\right)^N \left(1 - \frac{\lambda}{N}\right)^{-k} \longrightarrow 1 \cdot \frac{\lambda^k}{k!} \cdot e^{-\lambda} \cdot 1\\=\frac{\lambda^k}{k!} \cdot e^{-\lambda}$$
+
+$$P(M = k) = \binom{N}{k}\left(\frac{\lambda}{N}\right)^k \left(1 - \frac{\lambda}{N}\right)^{N-k} = \\\frac{N(N-1)\cdots(N-k+1)}{N^k} \frac{\lambda^k}{k!} \left(1 - \frac{\lambda}{N}\right)^N \left(1 - \frac{\lambda}{N}\right)^{-k} \longrightarrow 1 \cdot \frac{\lambda^k}{k!} \cdot e^{-\lambda} \cdot 1\\=\frac{\lambda^k}{k!} \cdot e^{-\lambda}$$
 Logo, $M \to \text{Poisson}(\lambda)$.
     
 b) $P(M = 0) = e^{-\lambda}$; $P(M = 1) = \lambda e^{-\lambda}$; $P(M \ge 2) = 1 - e^{-\lambda} - \lambda e^{-\lambda} = 1 - (1-\lambda)e^{-\lambda}$.
@@ -78,7 +77,7 @@ $$
 a) Dividindo numerador e denominador da expressão de A8 por $q_1 = e^{-1}$:
    $$\eta_{\text{CSMA/CD}} = \frac{1}{1 + \beta + \frac{2q_c + q_0}{q_1}\beta} =\\ \frac{1}{1 + \beta\left(1 + \frac{2(1 - 2e^{-1}) + e^{-1}}{e^{-1}}\right)} = \\ \frac{1}{1 + \beta(1 + 2e - 4 + 1)} = \frac{1}{1 + (2e - 2)\beta}$$
     
-b) Como $2e - 2 \approx 2(2,718) - 2 \approx 3,4$, obtemos $$$\eta_{\text{CSMA/CD}} \approx \frac{1}{1 + 3,4\beta}$$    
+b) Como $2e - 2 \approx 2(2,718) - 2 \approx 3,4$, obtemos $$\eta_{\text{CSMA/CD}} \approx \frac{1}{1 + 3,4\beta}$$    
 c) Valores numéricos:
 - $\beta = 0,01 \implies \frac{1}{1 + 0,034} \approx 0,967$
 - $\beta = 0,05 \implies \frac{1}{1 + 0,170} \approx 0,855$
@@ -178,4 +177,30 @@ c)
 - **Roteador R1:** recebe a requisição ARP, mas **não** a encaminha para a sub-rede 3 (roteadores não propagam broadcasts de camada 2).
 - **Resposta de B:** B **não** precisa enviar uma consulta ARP para descobrir o MAC de A, pois o endereço MAC de A já veio no próprio pacote de requisição ARP.	
 - **Switch S1 ao receber a resposta ARP de B:** como já aprendeu a porta de A no passo anterior, S1 encaminha a resposta diretamente apenas para a porta de A (sem _flooding_).
-#### B7 ()20)
+#### B7 (P20)
+$$ q=P(\text{exatamente um nó transmite em um slot}) =Np(1-p)^{N-1}. $$
+
+Cada tentativa de disputa termina em sucesso com probabilidade $q$. Seja $X$ o número de slots improdutivos antes de um sucesso. Então $X$ é geométrica deslocada:
+
+$$ P(X=j)=(1-q)^j q,\qquad j=0,1,2,\ldots, $$
+
+e
+
+$$ E[X]=\frac{1-q}{q}=\frac1q-1. $$
+
+Após a disputa bem-sucedida, o canal fica produtivo por $k$ slots. Assim, a eficiência é
+
+$$ \eta=\frac{k}{k+E[X]} =\frac{k}{k+\frac1q-1} =\frac{kq}{1+(k-1)q}, \quad q=Np(1-p)^{N-1}. $$
+
+a) A probabilidade de sucesso em um slot de disputa é $q = Np(1 - p)^{N-1}$. O número esperado de slots improdutivos consecutivos antes de um sucesso é $x = \frac{1 - q}{q}$. Logo:
+
+$$\eta = \frac{k}{k + x} = \frac{k}{k + \frac{1 - q}{q}} = \frac{kq}{kq + 1 - q}$$
+Para $N$ e $p$ fixos
+$$ \eta(p)= \frac{kNp(1-p)^{N-1}} {1+(k-1)Np(1-p)^{N-1}}. $$
+b) Como $\eta$ é estritamente crescente com $q$, maximizar $\eta$ equivale a maximizar $q = Np(1 - p)^{N-1}$, o que ocorre em $p^* = \frac{1}{N}$.
+
+c) Para $p^* = 1/N$ e $N \to \infty$, temos $q \to e^{-1}$. Substituindo em $\eta$:
+$$\eta \longrightarrow \frac{k e^{-1}}{k e^{-1} + 1 - e^{-1}} = \frac{k}{k + e - 1}$$
+d) Quando o quadro fica muito longo ($k \to \infty$), $\lim_{k \to \infty} \frac{k}{k + e - 1} = 1$. 
+
+Comparação com Ciclos I (Seção 29.6): No modelo de Ciclos I, a eficiência ótima é $\frac{1}{1 + (2e - 1)\beta}$, onde cada slot improdutivo custa $2\beta$. Aqui, o tempo é medido em slots de duração $S$ (equivalente a $\beta = 1/k$) e cada slot improdutivo custa apenas $1$ slot (em vez de $2$), resultando em $\frac{1}{1 + (e - 1)/k}$.
